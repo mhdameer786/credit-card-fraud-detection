@@ -1,11 +1,17 @@
-# Credit Card Fraud Detection
+# FraudShield (prototype)
+Needs Python 3.10+. All libraries are free and open source.
 
-A machine learning project for detecting fraudulent credit card transactions in highly imbalanced data. SMOTE is used to balance the classes, and XGBoost and Random Forest models are trained and compared.
+    pip install -r requirements.txt
+    streamlit run app.py          # dashboard
+    python model.py               # train on synthetic demo data
+    python model.py creditcard.csv
 
-## Highlights
-- SMOTE for handling class imbalance
-- XGBoost and Random Forest classifiers
-- Evaluation with precision, recall and ROC-AUC
+Free real dataset: "Credit Card Fraud Detection" (ULB Machine Learning Group) on Kaggle.
+Upload it in the sidebar (large files may need: --server.maxUploadSize 300).
 
-## Author
-Mohamed Ameer Jamal A — BTech AI & ML, SNS
+Method: 60/20/20 stratified split; SMOTE or undersampling on training rows only;
+model and thresholds chosen on validation; metrics reported on test.
+
+Before real banking use: time-based validation, drift monitoring, explanations for
+declined customers, bias checks, encryption, access control, audit logs, regulatory review.
+Risk scores come from resampled training, so they are not calibrated probabilities.
